@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Télécharger une miniature YouTube en HD — Gratuit et instantané</title>
+  <meta name="description" content="Récupérez et téléchargez gratuitement la miniature d’une vidéo YouTube en haute définition (1280×720, 640×480, 480×360, 320×180). Sans inscription ni clé API.">
+  <meta name="theme-color" content="#dc2626">
+  <meta property="og:title" content="Télécharger une miniature YouTube en HD">
+  <meta property="og:description" content="Collez le lien d’une vidéo YouTube et téléchargez sa miniature dans la meilleure qualité disponible.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Accueil Miniatures YouTube">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="3.5"></rect>
+            <path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor" stroke="none"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Minia<span class="accent">Tube</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Navigation principale">
+        <a href="#comment-ca-marche">Comment ça marche</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <span class="hero-badge">Gratuit · Sans inscription · Sans clé API</span>
+          <h1>Téléchargez la miniature d’une vidéo <span class="accent">YouTube</span></h1>
+          <p class="hero-subtitle">
+            Collez le lien de la vidéo pour afficher et enregistrer sa vraie miniature dans la meilleure qualité disponible (jusqu’à 1280&nbsp;×&nbsp;720).
+          </p>
+        </div>
+
+        <form id="thumbnail-form" class="search-card" novalidate>
+          <label for="url-input" class="sr-only">Lien de la vidéo YouTube</label>
+          <div class="input-row">
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </span>
+              <input
+                id="url-input"
+                name="url"
+                type="url"
+                inputmode="url"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="Collez le lien YouTube (ex. https://youtu.be/...)"
+                aria-describedby="form-feedback format-hint"
+              >
+              <button
+                type="button"
+                id="clear-btn"
+                class="icon-btn"
+                aria-label="Effacer le lien"
+                title="Effacer"
+                hidden
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+              <button
+                type="button"
+                id="paste-btn"
+                class="paste-btn"
+                title="Coller depuis le presse-papiers"
+              >
+                Coller
+              </button>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-primary btn-lg">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label">Obtenir la miniature</span>
+            </button>
+          </div>
+
+          <p id="format-hint" class="format-hint">
+            Formats acceptés : <code>watch?v=</code>, <code>youtu.be/</code>, <code>/shorts/</code>, <code>/live/</code> et <code>/embed/</code>
+          </p>
+
+          <div id="form-feedback" class="feedback feedback-error" role="alert" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Zone de chargement (skeleton) -->
+    <section id="loading-section" class="results-section" hidden aria-live="polite" aria-busy="true">
+      <div class="container">
+        <div class="result-card skeleton-card">
+          <div class="skeleton skeleton-media"></div>
+          <div class="skeleton-body">
+            <div class="skeleton skeleton-line skeleton-line-short"></div>
+            <div class="skeleton skeleton-button"></div>
+          </div>
+        </div>
+        <div class="qualities-grid skeleton-grid">
+          <div class="skeleton skeleton-tile"></div>
+          <div class="skeleton skeleton-tile"></div>
+          <div class="skeleton skeleton-tile"></div>
+          <div class="skeleton skeleton-tile"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone de résultat réel -->
+    <section id="result-section" class="results-section" hidden aria-live="polite">
+      <div class="container">
+        <div class="result-card">
+          <div class="preview-stage">
+            <img
+              id="main-preview-img"
+              alt="Aperçu de la miniature YouTube"
+              class="preview-img"
+            >
+            <div class="preview-badges">
+              <span id="selected-quality-badge" class="badge badge-dark">HD maximale</span>
+              <span id="selected-res-badge" class="badge badge-red">1280 × 720</span>
+            </div>
+          </div>
+
+          <div class="result-bar">
+            <div class="result-meta">
+              <p class="result-title" id="result-title">Miniature prête à télécharger</p>
+              <p class="result-sub" id="result-sub">Identifiant : <code id="video-id-text"></code></p>
+            </div>
+            <a
+              id="main-download-btn"
+              class="btn btn-primary btn-lg btn-download"
+              href="#"
+              download
+            >
+              <svg class="download-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label">Télécharger</span>
+            </a>
+          </div>
+
+          <div id="quality-notice" class="notice" role="status" hidden></div>
+          <div id="download-feedback" class="feedback feedback-info" role="alert" aria-live="polite" hidden></div>
+        </div>
+
+        <div class="other-qualities">
+          <div class="section-head-inline">
+            <h2>Autres qualités disponibles</h2>
+            <p>Cliquez sur une taille pour l’afficher ou la télécharger directement.</p>
+          </div>
+          <div id="qualities-grid" class="qualities-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comment ça marche -->
+    <section id="comment-ca-marche" class="info-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Comment ça marche</h2>
+          <p>Trois étapes simples, sur téléphone comme sur ordinateur.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-number">1</span>
+            <h3>Copiez le lien</h3>
+            <p>Ouvrez la vidéo sur YouTube (classique, Short ou Live), touchez « Partager » puis « Copier le lien ».</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number">2</span>
+            <h3>Collez et validez</h3>
+            <p>Collez le lien dans la barre ci-dessus puis appuyez sur « Obtenir la miniature » ou sur Entrée.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number">3</span>
+            <h3>Téléchargez l’image</h3>
+            <p>La meilleure qualité disponible s’affiche aussitôt. Appuyez sur « Télécharger » ou choisissez une autre taille.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="info-section info-section-alt">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <h2>Questions fréquentes</h2>
+          <p>Tout ce qu’il faut savoir avant de télécharger une miniature.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Ce service est-il gratuit et sans inscription ?</summary>
+            <p>Oui, entièrement gratuit, sans compte à créer et sans clé API. Vous collez un lien et récupérez directement l’image officielle hébergée par YouTube.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quels formats de liens YouTube sont pris en charge ?</summary>
+            <p>Tous les formats courants fonctionnent : <code>youtube.com/watch?v=</code>, <code>youtu.be/</code>, <code>/shorts/</code>, <code>/live/</code> et <code>/embed/</code>, ainsi que les liens mobiles (<code>m.youtube.com</code>), avec ou sans paramètres supplémentaires (<code>?si=</code>, <code>&amp;t=</code>, <code>&amp;list=</code>, etc.).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Pourquoi la qualité 1280 × 720 n’est-elle pas toujours disponible ?</summary>
+            <p>Certaines vidéos anciennes ou publiées en faible résolution ne possèdent pas de miniature HD (<code>maxresdefault</code>). Dans ce cas, l’outil détecte automatiquement l’erreur ou l’image grise par défaut (120&nbsp;×&nbsp;90) et affiche la meilleure qualité réellement disponible.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Où est enregistrée l’image sur mon téléphone ou mon ordinateur ?</summary>
+            <p>Le fichier est envoyé dans le dossier « Téléchargements » de votre navigateur. Sur iPhone, vous pouvez aussi l’enregistrer dans Photos depuis le menu de téléchargement de Safari.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Puis-je réutiliser la miniature librement ?</summary>
+            <p>Les miniatures appartiennent aux créateurs des vidéos. Veillez à respecter le droit d’auteur et demandez l’autorisation du créateur avant toute réutilisation publique ou commerciale.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">Minia<span class="accent">Tube</span></span>
+      </div>
+      <p class="disclaimer">
+        Ce site n’est ni affilié, ni sponsorisé, ni approuvé par YouTube ou Google. Toutes les miniatures appartiennent à leurs créateurs et ayants droit respectifs.
+      </p>
+      <p class="footer-copy">© <span id="year"></span> MiniaTube — Outil de téléchargement de miniatures.</p>
+    </div>
+  </footer>
+
+  <script src="./extract.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
